@@ -6,7 +6,7 @@ EAPI=8
 DISTUTILS_USE_PEP517=setuptools
 PYTHON_COMPAT=( python3_{10..13} )
 
-inherit distutils-r1 pypi
+inherit distutils-r1 linux-info pypi
 
 DESCRIPTION="Simple ctypes bindings for FUSE"
 HOMEPAGE="
@@ -21,3 +21,9 @@ KEYWORDS="~amd64 ~x86"
 RDEPEND="
 	>=sys-fs/fuse-2.6:0
 "
+
+pkg_setup() {
+	CONFIG_CHECK="~FUSE_FS"
+	WARNING_FUSE_FS="FUSE kernel support is required for fusepy to function"
+	linux-info_pkg_setup
+}
